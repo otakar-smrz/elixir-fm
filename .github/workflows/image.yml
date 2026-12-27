@@ -1,0 +1,40 @@
+name: image
+
+on:
+  push:
+    branches: [master]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 3 * * 1"    # weekly rebuild, picks up Ubuntu security updates
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build (runs the Perl tests and the published examples)
+        run: docker build --pull -f deploy/Dockerfile -t ghcr.io/${{ github.repository }}:latest .
+      - name: Start it as an administrator would
+        run: |
+          docker compose -f deploy/compose.yaml up -d --pull never --wait
+          curl -fsS --data-urlencode "text=book" -d 'mode=lookup' \
+            http://127.0.0.1:8082/cgi-bin/elixir/index.fcgi | grep -q publication
+      - name: Publish
+        if: github.event_name != 'pull_request'
+        env:
+          IMAGE: ghcr.io/${{ github.repository }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            docker tag "$IMAGE:latest" "$IMAGE:$GITHUB_REF_NAME"
+            docker push "$IMAGE:$GITHUB_REF_NAME"
+          else
+            docker push "$IMAGE:latest"
+          fi

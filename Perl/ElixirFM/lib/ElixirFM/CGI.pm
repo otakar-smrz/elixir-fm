@@ -9,7 +9,7 @@ use strict;
 our $VERSION = '1.2.2';
 
 
-use base 'CGI::Application::FastCGI';
+use base 'CGI::Application';
 
 use CGI::Fast ':standard';
 
@@ -22,6 +22,8 @@ our @EXPORT = (qw 'display_header display_headline display_footline display_foot
 use JSON;
 
 our $JSON = JSON->new()->allow_nonref();
+
+our $assets = '/elixir';     # URL path of the style sheets, scripts and images
 
 our @modes = qw 'home resolve inflect derive lookup';
 
@@ -59,15 +61,21 @@ sub setup {
 }
 
 
-# use base 'CGI::Application::FastCGI';
-
 sub run {
+
     my $self = shift;
-    my $request = FCGI::Request();
-    $self->fastcgi($request);
-    while ($request->Accept >= 0) {
-        $self->reset_query;
-        $self->CGI::Application::run;
+
+    while (my $query = CGI::Fast->new()) {
+
+        my $mode = $query->param($self->mode_param());
+
+        # an unknown mode would terminate the process
+        $query->delete($self->mode_param()) if defined $mode and not grep { $_ eq $mode } @modes;
+
+        $self->query($query);
+
+        $self->SUPER::run();
+
         last if $self->reinit();
     }
 }
@@ -117,11 +125,11 @@ sub display_header ($) {
     $r .= $q->start_html(-title  => "ElixirFM Online Interface", -encoding => $q->charset(),
                          -meta   => { 'keywords' => join ' ', 'Arabic morphological analyzer analysis generator generation',
                                                               'morphology lexicon dictionary lookup inflection derivation rules grammar language' },
-                         -head   => $q->Link({-rel => 'shortcut icon', -href => 'http://quest.ms.mff.cuni.cz/elixir/elixir.ico', -type => 'image/x-icon'}),
-                         -style  => [ {-src => 'http://quest.ms.mff.cuni.cz/elixir/elixir.css', -type => 'text/css'},
-                                      {-src => 'http://quest.ms.mff.cuni.cz/elixir/listexpander/listexpander.css', -type => 'text/css'} ],
-                         -script => [ {-src => 'http://quest.ms.mff.cuni.cz/elixir/elixir.js', -type => 'text/javascript'},
-                                      {-src => 'http://quest.ms.mff.cuni.cz/elixir/listexpander/listexpander.js', -type => 'text/javascript'} ]);
+                         -head   => $q->Link({-rel => 'shortcut icon', -href => "$assets/elixir.png", -type => 'image/png'}),
+                         -style  => [ {-src => "$assets/elixir.css", -type => 'text/css'},
+                                      {-src => "$assets/listexpander/listexpander.css", -type => 'text/css'} ],
+                         -script => [ {-src => "$assets/elixir.js", -type => 'text/javascript'},
+                                      {-src => "$assets/listexpander/listexpander.js", -type => 'text/javascript'} ]);
 
     return $r;
 }
@@ -135,7 +143,7 @@ sub display_headline ($) {
 
     $r .= $q->a({'href' => 'http://sourceforge.net/projects/elixir-fm/'},
                 $q->img({-border => '0',
-                         -src => 'http://quest.ms.mff.cuni.cz/elixir/elixir.png',
+                         -src => "$assets/elixir.png",
                          -alt => 'ElixirFM',
                          -style => 'background-color: #FFFFFF; float: left; margin: -2px 8px 0px 0px; height: 48px'}));
 

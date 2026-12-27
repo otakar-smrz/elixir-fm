@@ -1,0 +1,3 @@
+#!/bin/sh
+# The web interface runs './elixir'. This keeps one request from occupying the server for long.
+exec timeout 30 /usr/local/bin/elixir "$@"

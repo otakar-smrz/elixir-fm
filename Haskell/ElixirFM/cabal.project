@@ -1,0 +1,9 @@
+packages: .
+          ../wl-pprint
+
+-- The version of Encode Arabic that ElixirFM is built and tested with
+source-repository-package
+    type:     git
+    location: https://github.com/otakar-smrz/encode-arabic
+    tag:      72c9c7591612c85bde581bbd96094d539ebdf259
+    subdir:   Haskell/Encode
