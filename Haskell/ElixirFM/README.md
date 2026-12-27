@@ -1,12 +1,16 @@
 Installing ElixirFM
 ===================
 
-This package is prepared with [Cabal](https://github.com/haskell/cabal). You need to install [Haskell Platform](https://www.haskell.org/platform) to get it along with the [Haskell](http://www.haskell.org) compiler.
+You need [GHC](https://www.haskell.org/ghc/), [Cabal](https://www.haskell.org/cabal/) and Git (tested with GHC 9.4.7 and Cabal 3.8, as in Ubuntu 24.04). In this directory, run:
 
-When done with the above, open the command line, navigate to this directory of the repository, and run the following:
+    cabal install exe:elixir
 
-    cabal update
-    cabal install
+[Encode Arabic](https://github.com/otakar-smrz/encode-arabic) is fetched from its repository, at the commit given in `cabal.project`, and `wl-pprint` is included in `../wl-pprint`. The other libraries come with GHC.
+
+If Cabal reports that `root.json does not have enough signatures`, it is too old for the current Hackage keys. Hackage is not needed here, so tell Cabal to do without it:
+
+    touch /tmp/no-hackage
+    CABAL_CONFIG=/tmp/no-hackage cabal install exe:elixir
 
 You should then have this package installed, including the library and the binary:
 

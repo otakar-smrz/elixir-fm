@@ -49,7 +49,7 @@ sub pretty ($$$) {
 
 	$r .= $q->h3($q->span({-class => "mode"}, ucfirst $mode),
 		     $q->span({-class => "word",
-			       -title => "input word"}, $text[$i]));
+			       -title => "input word"}, escape $text[$i]));
 
 	if (@{$word[$i]} > 1) {
 
@@ -61,7 +61,7 @@ sub pretty ($$$) {
 
 			 $q->li({-class => 'empty'},
 				$q->span({-class => "word",
-					  -title => "input word"}, $text[$i])) );
+					  -title => "input word"}, escape $text[$i])) );
 	}
     }
 

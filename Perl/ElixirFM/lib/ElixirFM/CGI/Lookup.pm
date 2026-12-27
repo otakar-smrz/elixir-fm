@@ -41,7 +41,7 @@ sub pretty ($$$) {
 
 	$r .= $q->h3($q->span({-class => "mode"}, ucfirst $mode),
 		     $q->span({-class => "word",
-			       -title => "input word"}, $data));
+			       -title => "input word"}, escape $data));
 
 	next unless @data;
 
