@@ -72,7 +72,7 @@ In `resolve`, the result has one item for each word, and an empty list at the en
 
 An empty line gives another empty list. So one empty list is a line break within a paragraph, and two in a row separate paragraphs.
 
-A word that is not resolved has an empty list in place of its forms, such as `["الفضا", []]`.
+A word that is not resolved has an empty list in place of its forms, such as `["الفضا", []]`. This is a poetic form, while the usual `الفضاء` with the final hamza is resolved.
 
 In Python, for example:
 
@@ -89,3 +89,8 @@ for words in json.load(urllib.request.urlopen(url))["result"]:
 ```
 
 [tests/api.py](tests/api.py) requires that all variants give the examples published in the [notebook](README.ipynb), and that they agree on many other texts.
+
+## Texts in the examples and tests
+
+- الإعلان العالمي لحقوق الإنسان, the Universal Declaration of Human Rights, United Nations, 1948. Article 1 is in the [notebook](README.ipynb) and in the tests, as an example of several lines.
+- أعطني الناي وغن, Give me the flute and sing, from المواكب, The Processions, by جبران خليل جبران, Gibran Khalil Gibran, New York, 1919. Two groups of its verses are in the tests, as an example of paragraphs.

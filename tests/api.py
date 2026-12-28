@@ -40,7 +40,7 @@ for cell in json.load(open(notebook, encoding="utf-8"))["cells"]:
         if script.startswith(prefix):
             published[mode, script[len(prefix):]] = "".join(cell["outputs"][0]["text"])
 
-# the first article of the Universal Declaration of Human Rights, two lines
+# الإعلان العالمي لحقوق الإنسان, the Universal Declaration of Human Rights, United Nations, 1948, article 1 in two lines
 udhr = ("\nيولد جميع الناس أحراراً متساوين في الكرامة والحقوق، وقد وهبوا"
         "\nعقلاً وضميراً وعليهم أن يعامل بعضهم بعضاً بروح الإخاء.")
 tree = unpretty(published["resolve", udhr], "resolve")
@@ -53,7 +53,7 @@ check("a reading of two tokens stays together",
                         ["N------S1D", "al-.huqUqu", 'al >| FuCUL |<< "u"', '".h q q"', "FuCUL", ".huqUq", "(840,2)",
                          '["be correct","be right"]']], tree[words.index(["والحقوق"])][0][1])
 
-# the final verses of Give me the flute and sing, from The Processions by Gibran Khalil Gibran, 1919
+# أعطني الناي وغن, Give me the flute and sing, verses from المواكب, The Processions, by جبران خليل جبران, Gibran Khalil Gibran, 1919
 gibran = """هل فرشت العشب ليلاً
 وتلحفت الفضا
 زاهداً في ما سيأتي
@@ -77,6 +77,13 @@ for base in variants:
     check(f"{base} lines and paragraphs", gibran, "\n".join(
           " ".join(line.split()) for line in " ".join(block[0][0] if block else "\n" for block in result).split("\n")[:-1]))
     check(f"{base} words not resolved", [[["الفضا", []]]], [block for block in result if block and block[0][1:] == [[]]])
+    # the poetic form has no final hamza and is not in the lexicon, the usual form is
+    words = get(base, query("resolve", gibran.replace("الفضا", "الفضاء")))[1]["result"]
+    check(f"{base} all words resolved", [], [block for block in words if block and block[0][1:] == [[]]])
+    check(f"{base} the usual form", [["al-fa.dA'u", '["space","cosmos","open country"]'],
+                                     ["al-fa.dA'i", '["space","cosmos","open country"]'],
+                                     ["al-fa.dA'a", '["space","cosmos","open country"]']],
+          [[form, token[-1]] for block in words if block and block[0][0] == "الفضاء" for form, token in block[0][1:]])
     check(f"{base} merge", success([[['al >| FiCAL |<< "u"', ['""', "al-FiCALu", "al|-FiCAL-|u"],
                                                             ['"k t b"', "al-kitAbu", "al|-kitAb-|u"]]]]),
           get(base, query("merge", 'al >| FiCAL |<< "u" "" "k t b"')))
