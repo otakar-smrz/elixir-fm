@@ -83,7 +83,7 @@ url = "http://127.0.0.1:8082/elixir/perl/api/resolve?text=" + urllib.parse.quote
 
 for words in json.load(urllib.request.urlopen(url))["result"]:
     for word, *forms in words:
-        for form, *tokens in forms:
+        for form, *tokens in filter(None, forms):       # none if not resolved
             for tag, *values in tokens:
                 print(word, form, tag, values[-1], sep="\t")
 ```
