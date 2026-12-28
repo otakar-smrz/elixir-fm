@@ -1,10 +1,10 @@
 -- |
 --
 -- Module      :  Main
--- Copyright   :  Otakar Smrz 2005-2017
+-- Copyright   :  Otakar Smrz 2005-2026
 -- License     :  GPL
 --
--- Maintainer  :  otakar-smrz users.sf.net
+-- Maintainer  :  https://github.com/otakar-smrz
 -- Stability   :  provisional
 -- Portability :  portable
 --
@@ -83,16 +83,14 @@ options = [ Option []    ["resolve"]    (NoArg (RunAction elixirResolve))
                                                 "library version and build information" ]
 
 
-copyleft = unlines ["ElixirFM (C) 2017-2005 Otakar Smrz and Viktor Bielicky",
+copyleft = unlines ["ElixirFM (C) 2026-2005 Otakar Smrz and Viktor Bielicky",
                     "             2004 Markus Forsberg, 2002 Tim Buckwalter",
                     "GNU General Public License http://www.gnu.org/licenses/"]
 
 synopsis = unlines [copyleft,
-                    "               http://github.com/otakar-smrz/elixir-fm/",
-                    "                               http://elixir-fm.sf.net/",
-                    "                             <otakar-smrz users.sf.net>",
+                    "              https://github.com/otakar-smrz/elixir-fm/",
                     "",
-                    "elixir [--]MODE [--OPTIONS] [PARAMETERS]"]
+                    "elixir-fm [--]MODE [--OPTIONS] [PARAMETERS]"]
 
 
 main = do   args <- getArgs

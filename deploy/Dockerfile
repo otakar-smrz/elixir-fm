@@ -5,7 +5,7 @@
 # encode-arabic named in Haskell/ElixirFM/cabal.project. Nothing is fetched from Hackage or CPAN.
 
 # keep in step with Haskell/ElixirFM/cabal.project
-ARG ENCODE_ARABIC=72c9c7591612c85bde581bbd96094d539ebdf259
+ARG ENCODE_ARABIC=4887dc07ad51c6f9d133c8571c5616192616ea70
 
 FROM scratch AS encode-arabic
 ARG ENCODE_ARABIC
@@ -14,7 +14,7 @@ ADD https://github.com/otakar-smrz/encode-arabic.git#${ENCODE_ARABIC} /
 FROM ubuntu:24.04 AS build
 ARG ENCODE_ARABIC
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-        ghc cabal-install libghc-mtl-dev
+        ghc cabal-install libghc-mtl-dev libghc-optparse-applicative-dev
 ENV CABAL_CONFIG=/etc/cabal-none
 RUN touch /etc/cabal-none && mkdir /out
 COPY --from=encode-arabic / /encode
@@ -23,9 +23,10 @@ WORKDIR /src/Haskell/ElixirFM
 RUN grep -q "tag: *$ENCODE_ARABIC\$" cabal.project \
  || { echo "ENCODE_ARABIC and cabal.project name different commits"; exit 1; }
 RUN printf 'packages: . ../wl-pprint /encode/Haskell/Encode\nshared: False\nexecutable-dynamic: False\n' > cabal.project \
- && cabal build --ghc-options=-j4 exe:elixir exe:encode exe:decode \
- && for x in elixir encode decode; do cp "$(cabal list-bin exe:$x)" /out/; done \
- && strip /out/*
+ && cabal build --ghc-options=-j4 exe:elixir-fm exe:encode-arabic exe:encode exe:decode \
+ && for x in elixir-fm encode-arabic encode decode; do cp "$(cabal list-bin exe:$x)" /out/; done \
+ && strip /out/* \
+ && ln -s elixir-fm /out/elixir
 
 FROM ubuntu:24.04 AS runtime
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
