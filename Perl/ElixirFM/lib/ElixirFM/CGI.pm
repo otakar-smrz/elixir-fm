@@ -6,7 +6,7 @@ package ElixirFM::CGI;
 
 use strict;
 
-our $VERSION = '1.2.2';
+our $VERSION = '1.3.0';
 
 
 use base 'CGI::Application';

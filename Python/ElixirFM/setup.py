@@ -2,7 +2,7 @@ from setuptools import setup
 
 setup(
     name='ElixirFM',
-    version='1.2.2',
+    version='1.3.0',
     description='ElixirFM Functional Arabic Morphology',
     long_description='https://github.com/otakar-smrz/elixir-fm',
     url='https://github.com/otakar-smrz/elixir-fm',
