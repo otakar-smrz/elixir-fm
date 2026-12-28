@@ -17,7 +17,7 @@ The implementation accompanies published work and is kept stable. Ideas for chan
 
 The container also offers a [REST API](API.md), in Perl, Python, and Node.js for comparison:
 
-    curl 'http://127.0.0.1:8082/elixir/perl/api/v1/lookup?text=book'
+    curl 'http://127.0.0.1:8082/elixir/perl/api/lookup?text=book'
 
 ## New things
 

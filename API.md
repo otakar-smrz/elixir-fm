@@ -4,9 +4,9 @@ ElixirFM answers on the web with the same trees as `unpretty` in [Python](Python
 
 | Variant | Address | Code |
 |---|---|---|
-| Perl | `/elixir/perl/api/v1` | [API.pm](Perl/ElixirFM/lib/ElixirFM/API.pm), next to the web pages and like them started on request |
-| Python | `/elixir/python/api/v1` | [api.py](Python/ElixirFM/ElixirFM/api.py), with [FastAPI](https://fastapi.tiangolo.com), also describes itself in `openapi.json` |
-| Node.js | `/elixir/nodejs/api/v1` | [Nodejs](Nodejs), with [Express](https://expressjs.com), by Tomas Hartman |
+| Perl | `/elixir/perl/api` | [API.pm](Perl/ElixirFM/lib/ElixirFM/API.pm), next to the web pages and like them started on request |
+| Python | `/elixir/python/api` | [api.py](Python/ElixirFM/ElixirFM/api.py), with [FastAPI](https://fastapi.tiangolo.com), also describes itself in `openapi.json` |
+| Node.js | `/elixir/nodejs/api` | [Nodejs](Nodejs), with [Express](https://expressjs.com), by Tomas Hartman |
 
 ## Requests
 
@@ -22,7 +22,7 @@ All are `GET` requests, with the text in the parameter `text`:
 | `/merge?text=` | the forms made of templates and roots, such as `FaCaL \|<< "a" "k t b" "d r s"` |
 | `/root?text=` | only the roots of the entries found by `lookup` |
 
-    curl -G http://127.0.0.1:8082/elixir/perl/api/v1/resolve --data-urlencode "text=أهلاً وسهلاً"
+    curl -G http://127.0.0.1:8082/elixir/perl/api/resolve --data-urlencode "text=أهلاً وسهلاً"
 
 The text is what `elixir` reads, so it can have several lines. In `inflect` and `derive`, each line has an entry, or several like `(1224,[1,5])`, and then the tags. Without any tags, it gives all forms. The options of the executable are not available.
 
@@ -75,7 +75,7 @@ In Python, for example:
 ```py
 import json, urllib.parse, urllib.request
 
-url = "http://127.0.0.1:8082/elixir/perl/api/v1/resolve?text=" + urllib.parse.quote("اقرأ الدرس")
+url = "http://127.0.0.1:8082/elixir/perl/api/resolve?text=" + urllib.parse.quote("اقرأ الدرس")
 
 for words in json.load(urllib.request.urlopen(url))["result"]:
     for word, *forms in words:

@@ -26,7 +26,7 @@ services:
     command: ["python3", "-m", "uvicorn", "ElixirFM.api:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
     init: true
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8000/api/v1"]
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8000/api"]
       interval: 30s
       timeout: 10s
       start_period: 10s
@@ -37,7 +37,7 @@ services:
     environment: { HOST: "0.0.0.0" }
     init: true
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:3030/api/v1"]
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:3030/api"]
       interval: 30s
       timeout: 10s
       start_period: 10s

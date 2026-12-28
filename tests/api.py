@@ -11,7 +11,7 @@ from ElixirFM import unpretty
 notebook, *variants = sys.argv[1:]
 
 def get(base, path, method="GET"):
-    request = urllib.request.Request(base + "/api/v1" + path, method=method)
+    request = urllib.request.Request(base + "/api" + path, method=method)
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
             return response.status, json.load(response)
@@ -68,7 +68,9 @@ for base in variants:
     check(f"{base} root", success(["k t b"]), get(base, query("root", "كتاب")))
     for path in "", "/lookup", "/lookup?text=", "/resolve?text=%20%0A", "/root", "/nothing", "/lookup/book", "/lookup?text=%00":
         check(f"{base} {path}", get(variants[0], path), get(base, path))
-    check(f"{base} overview", ["derive", "inflect", "lookup", "merge", "resolve", "root"], sorted(get(base, "/")[1]["api/v1"]))
+    check(f"{base} overview", ["derive", "inflect", "lookup", "merge", "resolve", "root"], sorted(get(base, "/")[1]["api"]))
+    old = get(base, "/v1/lookup?text=book")
+    check(f"{base} /v1, only in Node.js", get(base, "/lookup?text=book") if "nodejs" in base or ":3030" in base else failure(404, "Not Found"), old)
     check(f"{base} no text", failure(400, "Query parameter text is required"), get(base, "/lookup"))
     check(f"{base} emoji", failure(400, "Characters above U+FFFF, such as emoji, are not supported"), get(base, query("resolve", "\U0001F600")))
     check(f"{base} no route", failure(404, "Not Found"), get(base, "/nothing"))

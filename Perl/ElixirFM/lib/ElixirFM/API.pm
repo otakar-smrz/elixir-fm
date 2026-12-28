@@ -6,7 +6,7 @@ package ElixirFM::API;
 
 use strict;
 
-our $VERSION = '1.3.0';
+our $VERSION = '1.3.1';
 
 
 use ElixirFM;
@@ -52,13 +52,13 @@ sub respond {
 
     my $q = $_[0];
 
-    my ($route) = $q->path_info() =~ m{^/api/v1(?:/([a-z]*))?$} or return failure(404, 'Not Found');
+    my ($route) = $q->path_info() =~ m{^/api(?:/([a-z]*))?$} or return failure(404, 'Not Found');
 
     return failure(404, 'Not Found') if $route and not exists $routes{$route};
 
     return failure(405, 'Method Not Allowed') unless $q->request_method() =~ /^(?:GET|HEAD)$/;
 
-    return (200, { 'api/v1' => { map { $_ => { 'desc' => $routes{$_}, 'routes' => { 'GET' => "/api/v1/$_?text=" } } }
+    return (200, { 'api' => { map { $_ => { 'desc' => $routes{$_}, 'routes' => { 'GET' => "/api/$_?text=" } } }
                                      keys %routes } }) unless $route;
 
     my $text = decode 'UTF-8', scalar $q->param('text') // '';

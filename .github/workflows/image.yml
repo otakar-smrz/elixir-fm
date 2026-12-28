@@ -26,7 +26,7 @@ jobs:
           curl -fsS --data-urlencode "text=book" -d 'mode=lookup' \
             http://127.0.0.1:8082/cgi-bin/elixir/index.fcgi | grep -q publication
           for variant in perl python nodejs; do
-            curl -fsS "http://127.0.0.1:8082/elixir/$variant/api/v1/lookup?text=book" | grep -q publication
+            curl -fsS "http://127.0.0.1:8082/elixir/$variant/api/lookup?text=book" | grep -q publication
           done
       - name: Publish
         if: github.event_name != 'pull_request'

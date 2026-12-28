@@ -6,9 +6,11 @@ To run it on its own, you need [Node.js](https://nodejs.org) 22.18 or later, whi
 
 ```sh
 npm ci          # installs packages
-npm start       # runs the server on http://127.0.0.1:3030/api/v1
+npm start       # runs the server on http://127.0.0.1:3030/api
 npm run watch   # the same, restarts after changes
 npm run check   # checks the types
 ```
+
+Here the addresses can also start with `/api/v1`, as in the first version.
 
 The variables `HOST` and `PORT` change the address.

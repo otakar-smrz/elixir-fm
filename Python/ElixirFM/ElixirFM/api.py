@@ -25,7 +25,7 @@ ROUTES = {
 # at most this many executables run at once
 slots = threading.BoundedSemaphore(4)
 
-app = FastAPI(title="ElixirFM", docs_url=None, redoc_url=None, openapi_url="/api/v1/openapi.json",
+app = FastAPI(title="ElixirFM", docs_url=None, redoc_url=None, openapi_url="/api/openapi.json",
               redirect_slashes=False)
 
 def elixir(mode, text):
@@ -47,33 +47,33 @@ def elixir(mode, text):
 def success(result):
     return {"status": 200, "result": result}
 
-@app.get("/api/v1")
-@app.get("/api/v1/", include_in_schema=False)
+@app.get("/api")
+@app.get("/api/", include_in_schema=False)
 def overview():
-    return {"api/v1": {name: {"desc": desc, "routes": {"GET": "/api/v1/" + name + "?text="}}
+    return {"api": {name: {"desc": desc, "routes": {"GET": "/api/" + name + "?text="}}
                        for name, desc in ROUTES.items()}}
 
-@app.get("/api/v1/resolve")
+@app.get("/api/resolve")
 def resolve(text: str):
     return success(elixir("resolve", text))
 
-@app.get("/api/v1/inflect")
+@app.get("/api/inflect")
 def inflect(text: str):
     return success(elixir("inflect", text))
 
-@app.get("/api/v1/derive")
+@app.get("/api/derive")
 def derive(text: str):
     return success(elixir("derive", text))
 
-@app.get("/api/v1/lookup")
+@app.get("/api/lookup")
 def lookup(text: str):
     return success(elixir("lookup", text))
 
-@app.get("/api/v1/merge")
+@app.get("/api/merge")
 def merge(text: str):
     return success(elixir("merge", text))
 
-@app.get("/api/v1/root")
+@app.get("/api/root")
 def root(text: str):
     roots = [json.loads(node[1]) for line in elixir("lookup", text)
                                  for word in line

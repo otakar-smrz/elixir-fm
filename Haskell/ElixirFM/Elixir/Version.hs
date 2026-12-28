@@ -44,4 +44,4 @@ revised :: String -> Version
 revised revision = fst . last . readP_to_S parseVersion $ words revision !! 1
 
 
-version = Version [1, 3, 0] ["December 2026"]
+version = Version [1, 3, 1] ["December 2026"]

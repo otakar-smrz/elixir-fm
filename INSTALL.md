@@ -42,7 +42,7 @@ nginx:
 
 Run the update monthly, by hand or from cron: it also brings the security updates of the system inside the container.
 
-The [REST API](API.md) answers under `/elixir/perl/api/v1`, `/elixir/python/api/v1` and `/elixir/nodejs/api/v1`. The last two
+The [REST API](API.md) answers under `/elixir/perl/api`, `/elixir/python/api` and `/elixir/nodejs/api`. The last two
 run as services of their own, `python` and `nodejs`, which need some 30 MB of memory each. If they are not wanted, delete
 their parts of `compose.yaml` and run `sudo docker compose up -d --remove-orphans`. If you installed version 1.3.0 or older,
 download `compose.yaml` again to get them.

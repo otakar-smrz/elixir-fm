@@ -10,13 +10,14 @@ const port = Number(process.env.PORT ?? 3030);
 
 app.disable("x-powered-by");
 
-app.route("/api/v1").get(getApiMap).all(handleMethod);
-app.route("/api/v1/resolve").get(mode("resolve")).all(handleMethod);
-app.route("/api/v1/inflect").get(mode("inflect")).all(handleMethod);
-app.route("/api/v1/derive").get(mode("derive")).all(handleMethod);
-app.route("/api/v1/lookup").get(mode("lookup")).all(handleMethod);
-app.route("/api/v1/merge").get(mode("merge")).all(handleMethod);
-app.route("/api/v1/root").get(root).all(handleMethod);
+// "/v1" is optional, it was in the first version
+app.route("/api{/v1}").get(getApiMap).all(handleMethod);
+app.route("/api{/v1}/resolve").get(mode("resolve")).all(handleMethod);
+app.route("/api{/v1}/inflect").get(mode("inflect")).all(handleMethod);
+app.route("/api{/v1}/derive").get(mode("derive")).all(handleMethod);
+app.route("/api{/v1}/lookup").get(mode("lookup")).all(handleMethod);
+app.route("/api{/v1}/merge").get(mode("merge")).all(handleMethod);
+app.route("/api{/v1}/root").get(root).all(handleMethod);
 
 app.use(handleNotFound);
 app.use(handleErrors);
