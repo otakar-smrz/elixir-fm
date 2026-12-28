@@ -1,5 +1,5 @@
 .git
-Nodejs
+Nodejs/node_modules
 TrEd
-Python
+**/__pycache__
 **/dist-newstyle

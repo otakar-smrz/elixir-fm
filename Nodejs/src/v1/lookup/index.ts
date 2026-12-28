@@ -1,33 +1,8 @@
-import { exec } from "child_process";
-import { RequestHandler } from "express";
-import { sanitize } from "../../utils/helpers";
-import { parseLookup } from "../../utils/parsers/parseLookup";
+import type { RequestHandler } from "express";
+import { elixir } from "../../utils/elixir.ts";
 
-export const lookup: RequestHandler = (req, res) => {
-  const {query} = req.params;
+export const lookup: RequestHandler = async (req, res) => {
+  const result = await elixir("lookup", req.query.text);
 
-  if(!query) {
-    res.sendStatus(404)
-    res.json({
-      status: res.statusCode,
-      reason: res.statusMessage
-    })
-  }
-
-  const sanitized = sanitize(query);
-
-  exec(`echo "${sanitized}" | elixir lookup`, (error, stdout, stderr) => {
-    if (error) {
-      console.error(`exec error: ${error}`);
-      return;
-    }
-
-    // console.log(`stdout: ${stdout}`);
-    if(stderr) console.error(`stderr: ${stderr}`);
-
-    res.json({
-      status: res.statusCode,
-      result: parseLookup(stdout)
-    })
-  });
-}
+  res.json({ status: 200, result });
+};

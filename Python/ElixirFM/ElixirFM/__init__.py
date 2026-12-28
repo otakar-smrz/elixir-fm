@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 """ElixirFM Functional Arabic Morphology"""
 
@@ -14,11 +14,13 @@ import pprint
 import re
 import sys
 
+from functools import reduce
+
 def elixir(mode, text="", *opts):
     elixir = subprocess.Popen(['elixir', mode] + list(opts),
                               stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE)
-    recode = isinstance(text, unicode)
+    recode = isinstance(text, str)
     (data, errs) = elixir.communicate(text.encode('utf-8') if recode else text)
     return data.decode('utf-8') if recode else data
 
@@ -46,6 +48,8 @@ MODE = {
     }
 
 def unpretty(data, mode=None):
+    if isinstance(data, bytes):
+        data = data.decode('utf-8')
     return [ groups([ item.split('\t') for word in unwords(line)
                                        for item in word.splitlines() ],
                     MODE[mode] if mode in MODE else mode)

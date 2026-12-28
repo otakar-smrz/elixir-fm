@@ -1,0 +1,31 @@
+{
+  "name": "elixir-fm",
+  "version": "1.3.0",
+  "description": "REST API to ElixirFM",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/index.ts",
+    "watch": "node --watch src/index.ts",
+    "check": "tsc"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/otakar-smrz/elixir-fm.git"
+  },
+  "author": "Otakar Smrz, Tomas Hartman",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/otakar-smrz/elixir-fm#readme",
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,38 +1,20 @@
-import { exec } from "child_process";
-import { RequestHandler } from "express";
-import { LookupRes } from "../../types";
-import { sanitize } from "../../utils/helpers";
-import { parseLookup } from "../../utils/parsers/parseLookup";
+import type { RequestHandler } from "express";
+import { elixir } from "../../utils/elixir.ts";
+import type { Tree } from "../../utils/unpretty.ts";
 
-export const root: RequestHandler = (req, res) => {
-  const {query} = req.params;
+/** The first item of a list is its label, the rest are its branches. */
+const branches = (tree: Tree): Tree[] => tree.slice(1) as Tree[];
 
-  if(!query) {
-    res.sendStatus(404)
-    res.json({
-      status: res.statusCode,
-      reason: res.statusMessage
-    })
-  }
+export const root: RequestHandler = async (req, res) => {
+  const lines = await elixir("lookup", req.query.text);
 
-  const sanitized = sanitize(query);
+  const roots = lines
+    .flatMap((words) => words as Tree[])
+    .flatMap(branches) // nests
+    .flatMap(branches) // entries
+    .flatMap(branches) // tags
+    .flatMap(branches) // forms, whose columns are form, root, ...
+    .map(([, root]) => JSON.parse(root as string) as string);
 
-  exec(`echo "${sanitized}" | elixir lookup`, (error, stdout, stderr) => {
-    if (error) {
-      console.error(`exec error: ${error}`);
-      return;
-    }
-
-    if(stderr) console.error(`stderr: ${stderr}`);
-
-    const lookupRes: LookupRes = parseLookup(stdout);
-
-    const roots = lookupRes.output.map((item) => item.root);
-    const uniqueRoots = Array.from(new Set(roots));
-
-    res.json({
-      status: res.statusCode,
-      result: uniqueRoots
-    })
-  });
-}
+  res.json({ status: 200, result: [...new Set(roots)] });
+};

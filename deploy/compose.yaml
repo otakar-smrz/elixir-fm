@@ -1,16 +1,43 @@
 # The only file an administrator needs. See INSTALL.md.
+x-common: &common
+  image: ghcr.io/otakar-smrz/elixir-fm:${VERSION:-latest}
+  restart: unless-stopped
+  read_only: true
+  tmpfs: ["/tmp"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 1g
+  pids_limit: 200
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
 services:
+  # The web pages and the REST API in Perl.
   elixir-fm:
-    image: ghcr.io/otakar-smrz/elixir-fm:${VERSION:-latest}
-    restart: unless-stopped
+    <<: *common
     ports:
       - "${BIND:-127.0.0.1:8082}:8080"
-    read_only: true
-    tmpfs: ["/tmp"]
-    cap_drop: [ALL]
-    security_opt: ["no-new-privileges:true"]
-    mem_limit: 1g
-    pids_limit: 200
-    logging:
-      driver: json-file
-      options: { max-size: "10m", max-file: "3" }
+
+  # The same REST API in Python and in Node.js, reached through the service above.
+  # Optional: delete the parts that are not wanted.
+  python:
+    <<: *common
+    command: ["python3", "-m", "uvicorn", "ElixirFM.api:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    init: true
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8000/api/v1"]
+      interval: 30s
+      timeout: 10s
+      start_period: 10s
+
+  nodejs:
+    <<: *common
+    command: ["node", "/usr/local/share/nodejs/src/index.ts"]
+    environment: { HOST: "0.0.0.0" }
+    init: true
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:3030/api/v1"]
+      interval: 30s
+      timeout: 10s
+      start_period: 10s
