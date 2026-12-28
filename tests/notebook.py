@@ -3,7 +3,8 @@
 import difflib, json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 
-SKIP = ("which ", "$PATH")      # depend on the author's machine
+SKIP = ("which ", "$PATH",                                      # depend on the author's machine
+        "elixir version", "elixir 'version'", "elixir help")    # metadata, which is kept up to date
 
 cells = []
 for notebook in sys.argv[1:]:

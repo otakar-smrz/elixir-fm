@@ -8,7 +8,7 @@ use 5.008;
 
 use strict;
 
-our $VERSION = '1.2.2';
+our $VERSION = '1.3.0';
 
 use Encode::Arabic;
 

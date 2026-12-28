@@ -2,12 +2,12 @@
 
 """ElixirFM Functional Arabic Morphology"""
 
-__version__   = "1.2.2"
+__version__   = "1.3.0"
 __license__   = "GPL"
-__copyright__ = "2016"
+__copyright__ = "2026"
 __author__    = "Otakar Smrz"
-__contact__   = "otakar-smrz users.sf.net"
-__homepage__  = "http://elixir-fm.sf.net/"
+__contact__   = "https://github.com/otakar-smrz"
+__homepage__  = "https://github.com/otakar-smrz/elixir-fm"
 
 import subprocess
 import pprint
