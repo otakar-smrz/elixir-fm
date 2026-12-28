@@ -53,6 +53,17 @@ check("a reading of two tokens stays together",
                         ["N------S1D", "al-.huqUqu", 'al >| FuCUL |<< "u"', '".h q q"', "FuCUL", ".huqUq", "(840,2)",
                          '["be correct","be right"]']], tree[words.index(["والحقوق"])][0][1])
 
+# the final verses of Give me the flute and sing, from The Processions by Gibran Khalil Gibran, 1919
+gibran = """هل فرشت العشب ليلاً
+وتلحفت الفضا
+زاهداً في ما سيأتي
+ناسياً ما قد مضى
+
+أعطني الناي وغن
+وانس داءً ودواء
+إنما الناس سطور
+كتبت لكن بماء"""
+
 for base in variants:
     for attempt in range(50):
         try:
@@ -62,6 +73,10 @@ for base in variants:
             time.sleep(0.2)
     for (mode, text), output in published.items():
         check(f"{base} {mode} {text}", success(unpretty(output, mode)), get(base, query(mode, text)))
+    result = get(base, query("resolve", gibran))[1]["result"]
+    check(f"{base} lines and paragraphs", gibran, "\n".join(
+          " ".join(line.split()) for line in " ".join(block[0][0] if block else "\n" for block in result).split("\n")[:-1]))
+    check(f"{base} words not resolved", [[["الفضا", []]]], [block for block in result if block and block[0][1:] == [[]]])
     check(f"{base} merge", success([[['al >| FiCAL |<< "u"', ['""', "al-FiCALu", "al|-FiCAL-|u"],
                                                             ['"k t b"', "al-kitAbu", "al|-kitAb-|u"]]]]),
           get(base, query("merge", 'al >| FiCAL |<< "u" "" "k t b"')))

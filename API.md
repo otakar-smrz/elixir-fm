@@ -24,7 +24,7 @@ All are `GET` requests, with the text in the parameter `text`:
 
     curl -G http://127.0.0.1:8082/elixir/perl/api/resolve --data-urlencode "text=أهلاً وسهلاً"
 
-The text is what `elixir` reads, so it can have several lines. In `inflect` and `derive`, each line has an entry, or several like `(1224,[1,5])`, and then the tags. Without any tags, it gives all forms. The options of the executable are not available.
+The text is what `elixir` reads, so it can have several lines. In `inflect` and `derive`, each line has an entry, or several like `(1224,[1,5])`, and then the tags. Without any tags, it gives all forms. The options of the executable, such as `--fuzzy`, and the notations `tex` and `tim` are not available, nor are the modes `lexicon` and `compose`, which dump the data.
 
 A result comes with the status 200, and a problem with the status 400, 404, 405, 500, or 503 if there are too many requests at once:
 
@@ -69,6 +69,10 @@ In `resolve`, the result has one item for each word, and an empty list at the en
 ```json
 [[["اقرأ", ...]], [["الدرس", ...]], [], [["كتاب", ...]], []]
 ```
+
+An empty line gives another empty list. So one empty list is a line break within a paragraph, and two in a row separate paragraphs.
+
+A word that is not resolved has an empty list in place of its forms, such as `["الفضا", []]`.
 
 In Python, for example:
 
