@@ -8,7 +8,7 @@ You need [GHC](https://www.haskell.org/ghc/), [Cabal](https://www.haskell.org/ca
 
 `elixir` is a short name for `elixir-fm`, used in the notebooks and by the Perl and Python interfaces. It is also the name of the [Elixir](https://elixir-lang.org) programming language. If you use both, install only `exe:elixir-fm`, or see to the order in your `PATH`.
 
-[Encode Arabic](https://github.com/otakar-smrz/encode-arabic) is fetched from its repository, at the commit given in `cabal.project`, and `wl-pprint` is included in `../wl-pprint`. It needs [optparse-applicative](https://hackage.haskell.org/package/optparse-applicative) for its executables. The other libraries come with GHC.
+[Encode Arabic](https://github.com/otakar-smrz/encode-arabic) is fetched from its repository, at the release given in `cabal.project`, and `wl-pprint` is included in `../wl-pprint`. It needs [optparse-applicative](https://hackage.haskell.org/package/optparse-applicative) for its executables. The other libraries come with GHC.
 
 If `cabal update` reports that `root.json does not have enough signatures`, your Cabal is too old for the current Hackage keys. On Ubuntu, you can do without Hackage:
 

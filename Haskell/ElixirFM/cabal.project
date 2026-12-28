@@ -5,5 +5,5 @@ packages: .
 source-repository-package
     type:     git
     location: https://github.com/otakar-smrz/encode-arabic
-    tag:      4887dc07ad51c6f9d133c8571c5616192616ea70
+    tag:      v1.4.0
     subdir:   Haskell/Encode
