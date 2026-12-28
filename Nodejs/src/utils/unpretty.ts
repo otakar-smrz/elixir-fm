@@ -2,7 +2,7 @@
 export type Tree = (string | Tree)[];
 
 /** The number of columns that branch. The rest of the columns are values of the last branch. */
-const depths = { lookup: 4, resolve: 2 };
+const depths = { resolve: 2, inflect: 2, derive: 2, lookup: 4, merge: 1 };
 
 export type Mode = keyof typeof depths;
 

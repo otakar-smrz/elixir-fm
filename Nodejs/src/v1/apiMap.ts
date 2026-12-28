@@ -7,8 +7,11 @@ const route = (name: string, desc: string) => ({
 export const getApiMap: RequestHandler = (req, res) => {
   res.json({
     "api/v1": {
-      ...route("lookup", "Look up the words in the lexicon"),
       ...route("resolve", "Analyze the words of the text"),
+      ...route("inflect", "Inflect the entries of the lexicon"),
+      ...route("derive", "Derive other words from the entries"),
+      ...route("lookup", "Look up the words in the lexicon"),
+      ...route("merge", "Merge templates with roots"),
       ...route("root", "List the roots of the words found by lookup"),
     },
   });

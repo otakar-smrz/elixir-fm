@@ -8,7 +8,7 @@ does not go unnoticed. It should be deliberate and released under a new version.
 
 1. The API exists in Perl, Python, and Node.js, for comparison, see [API.md](API.md). Keep one. To remove a variant, delete
    its code, its service in `deploy/compose.yaml`, and its lines in `deploy/Dockerfile`, `deploy/apache.conf` and `tests/api.sh`.
-2. `inflect` and `derive` are not offered yet. They would need parameters for the tags next to the text.
+2. The options of the executable, such as `--fuzzy` or the notation `tex`, are not offered yet.
 
 ## Web interface
 

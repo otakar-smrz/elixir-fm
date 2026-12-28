@@ -20,15 +20,14 @@ use JSON;
 
 our $json = JSON->new()->utf8()->canonical()->allow_nonref();
 
-our %routes = ( 'lookup'    =>  'Look up the words in the lexicon',
-                'resolve'   =>  'Analyze the words of the text',
+our %routes = ( 'resolve'   =>  'Analyze the words of the text',
+                'inflect'   =>  'Inflect the entries of the lexicon',
+                'derive'    =>  'Derive other words from the entries',
+                'lookup'    =>  'Look up the words in the lexicon',
+                'merge'     =>  'Merge templates with roots',
                 'root'      =>  'List the roots of the words found by lookup' );
 
-our %action = ( 'lookup'    =>  sub { elixir('lookup', $_[0]) },
-                'resolve'   =>  sub { elixir('resolve', $_[0]) },
-                'root'      =>  sub { roots(elixir('lookup', $_[0])) } );
-
-our %depth = ( 'lookup' => 4, 'resolve' => 2 );
+our %depth = ( 'resolve' => 2, 'inflect' => 2, 'derive' => 2, 'lookup' => 4, 'merge' => 1 );
 
 
 # answers one request, given as a CGI object
@@ -55,7 +54,7 @@ sub respond {
 
     my ($route) = $q->path_info() =~ m{^/api/v1(?:/([a-z]*))?$} or return failure(404, 'Not Found');
 
-    return failure(404, 'Not Found') if $route and not exists $action{$route};
+    return failure(404, 'Not Found') if $route and not exists $routes{$route};
 
     return failure(405, 'Method Not Allowed') unless $q->request_method() =~ /^(?:GET|HEAD)$/;
 
@@ -68,7 +67,9 @@ sub respond {
 
     return failure(400, 'Characters above U+FFFF, such as emoji, are not supported') if $text =~ /[^\x{0}-\x{FFFF}]/;
 
-    return (200, { 'status' => 200, 'result' => $action{$route}->($text) });
+    my $result = $route eq 'root' ? roots(elixir('lookup', $text)) : elixir($route, $text);
+
+    return (200, { 'status' => 200, 'result' => $result });
 }
 
 

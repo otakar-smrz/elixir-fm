@@ -31,11 +31,11 @@ def check(name, expected, actual):
     if actual != expected:
         sys.exit(f"{name}\nexpected: {json.dumps(expected, ensure_ascii=False)[:2000]}\nactual:   {json.dumps(actual, ensure_ascii=False)[:2000]}")
 
-# published examples of resolve and lookup without options, one of which is the multi-line text below
+# published examples without options and other commands, one of which is the multi-line text below
 published = {}
 for cell in json.load(open(notebook, encoding="utf-8"))["cells"]:
     script = "".join(cell["source"])
-    for mode in "resolve", "lookup":
+    for mode in "resolve", "inflect", "derive", "lookup":
         prefix = f"%%sh\nelixir {mode}\n"
         if script.startswith(prefix):
             published[mode, script[len(prefix):]] = "".join(cell["outputs"][0]["text"])
@@ -62,10 +62,13 @@ for base in variants:
             time.sleep(0.2)
     for (mode, text), output in published.items():
         check(f"{base} {mode} {text}", success(unpretty(output, mode)), get(base, query(mode, text)))
+    check(f"{base} merge", success([[['al >| FiCAL |<< "u"', ['""', "al-FiCALu", "al|-FiCAL-|u"],
+                                                            ['"k t b"', "al-kitAbu", "al|-kitAb-|u"]]]]),
+          get(base, query("merge", 'al >| FiCAL |<< "u" "" "k t b"')))
     check(f"{base} root", success(["k t b"]), get(base, query("root", "كتاب")))
     for path in "", "/lookup", "/lookup?text=", "/resolve?text=%20%0A", "/root", "/nothing", "/lookup/book", "/lookup?text=%00":
         check(f"{base} {path}", get(variants[0], path), get(base, path))
-    check(f"{base} overview", ["lookup", "resolve", "root"], sorted(get(base, "/")[1]["api/v1"]))
+    check(f"{base} overview", ["derive", "inflect", "lookup", "merge", "resolve", "root"], sorted(get(base, "/")[1]["api/v1"]))
     check(f"{base} no text", failure(400, "Query parameter text is required"), get(base, "/lookup"))
     check(f"{base} emoji", failure(400, "Characters above U+FFFF, such as emoji, are not supported"), get(base, query("resolve", "\U0001F600")))
     check(f"{base} no route", failure(404, "Not Found"), get(base, "/nothing"))
@@ -73,8 +76,10 @@ for base in variants:
 
 # whatever the text is, the results are the same, and nothing is run by a shell
 texts = ("xyzzy", "book xyzzy", "<b>book</b>", ":::: book", "a\tb", "(1224,[1,5])\n(1224,1)", '"school"', "a\r\nb", "\\", "'\"",
-             "$(id)", "`id`", "; id", "| id", "--help", "%s %d", "&amp;", "ا" * 60, "كَتَبَ الوَلَدُ", "a\n\n\nb", "train ( of a garment )", "many")
-queries = [(route, text) for text in texts for route in ("resolve", "lookup", "root")]
+             "$(id)", "`id`", "; id", "| id", "--help", "%s %d", "&amp;", "ا" * 60, "كَتَبَ الوَلَدُ", "a\n\n\nb", "train ( of a garment )", "many",
+         "(1224,1) VP-A---S--\n(1224,[1,5]) VC-----D--", "(1224,1) [VA]--P------ N---------", "(1224,1) --help", "(1224,1) nonsense",
+         'FaCaL |<< "a" "k t b" "d r s"\n\nFACI |< "uN" "d r y"', 'FaCaL |<<', 'FaCaL "k')
+queries = [(route, text) for text in texts for route in ("resolve", "inflect", "derive", "lookup", "merge", "root")]
 with ThreadPoolExecutor(3) as pool:
     results = pool.map(lambda q: [get(base, query(*q)) for base in variants], queries)
     for (route, text), answers in zip(queries, results):

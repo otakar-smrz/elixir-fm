@@ -14,8 +14,11 @@ from starlette.exceptions import HTTPException
 from ElixirFM import unpretty
 
 ROUTES = {
-    "lookup": "Look up the words in the lexicon",
     "resolve": "Analyze the words of the text",
+    "inflect": "Inflect the entries of the lexicon",
+    "derive": "Derive other words from the entries",
+    "lookup": "Look up the words in the lexicon",
+    "merge": "Merge templates with roots",
     "root": "List the roots of the words found by lookup",
     }
 
@@ -50,13 +53,25 @@ def overview():
     return {"api/v1": {name: {"desc": desc, "routes": {"GET": "/api/v1/" + name + "?text="}}
                        for name, desc in ROUTES.items()}}
 
+@app.get("/api/v1/resolve")
+def resolve(text: str):
+    return success(elixir("resolve", text))
+
+@app.get("/api/v1/inflect")
+def inflect(text: str):
+    return success(elixir("inflect", text))
+
+@app.get("/api/v1/derive")
+def derive(text: str):
+    return success(elixir("derive", text))
+
 @app.get("/api/v1/lookup")
 def lookup(text: str):
     return success(elixir("lookup", text))
 
-@app.get("/api/v1/resolve")
-def resolve(text: str):
-    return success(elixir("resolve", text))
+@app.get("/api/v1/merge")
+def merge(text: str):
+    return success(elixir("merge", text))
 
 @app.get("/api/v1/root")
 def root(text: str):

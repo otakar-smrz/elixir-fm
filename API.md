@@ -16,10 +16,15 @@ All are `GET` requests, with the text in the parameter `text`:
 |---|---|
 | `/` | the list of these addresses |
 | `/resolve?text=` | the analyses of the words of the text |
+| `/inflect?text=` | the inflected forms of the entries, such as `(1224,1) VC-----D--` |
+| `/derive?text=` | the words derived from the entries, such as `(1224,1) [VA]--P------ N---------` |
 | `/lookup?text=` | the entries of the lexicon, by word, root, translation, or number |
+| `/merge?text=` | the forms made of templates and roots, such as `FaCaL \|<< "a" "k t b" "d r s"` |
 | `/root?text=` | only the roots of the entries found by `lookup` |
 
     curl -G http://127.0.0.1:8082/elixir/perl/api/v1/resolve --data-urlencode "text=أهلاً وسهلاً"
+
+The text is what `elixir` reads, so it can have several lines. In `inflect` and `derive`, each line has an entry, or several like `(1224,[1,5])`, and then the tags. Without any tags, it gives all forms. The options of the executable are not available.
 
 A result comes with the status 200, and a problem with the status 400, 404, 405, 500, or 503 if there are too many requests at once:
 
@@ -33,7 +38,10 @@ The address limits the text to about 8,000 characters after encoding, which is s
 The values are those that `elixir` prints, in the same order and unchanged. The first item of a list is the label of a branch, and the other items are what belongs to it. The names below are only for explanation, choose your own:
 
     resolve     [ [word, [form, [tag, form, structure, root, pattern, citation, entry, meaning], ...], ...] ]
+    inflect     [ [entry, [tag, [form, root, pattern], ...], ...] ]
+    derive      [ [entry, [tag, [class, citation, root, pattern], ...], ...] ]
     lookup      [ [word, [nest, [entry, [tag, [form, root, pattern, meaning, classes], ...], ...], ...], ...] ]
+    merge       [ [template, [root, merged, twined], ...] ]
     root        [ root, ... ]
 
 For instance, the word `والحقوق` has readings of two tokens. They stay together under their form, here shortened to the first reading:
