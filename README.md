@@ -15,7 +15,9 @@ The web interface and the command-line tools come as one container image, see [I
 
 The implementation accompanies published work and is kept stable. Ideas for changing it are collected in [IMPROVEMENTS](IMPROVEMENTS.md).
 
-The `Dockerfile` and `build.dockerfile` in this directory belong to the experimental [Node.js API](Nodejs), which is not meant for public servers yet.
+The container also offers a [REST API](API.md), in Perl, Python, and Node.js for comparison:
+
+    curl 'http://127.0.0.1:8082/elixir/perl/api/lookup?text=book'
 
 ## New things
 

@@ -6,19 +6,17 @@ You can enjoy the Python interface to
 
 ## Installation
 
-__Requirements:__ Python 2.7
-
-> This package will _not_ work with Python 3.x!
+__Requirements:__ Python 3.9 or later, and the `elixir` executable
 
 ```sh
   # build
-  python setup.py install           # if 'permission not granted error', use sudo
+  pip install .
   
   # documentation
-  jupyter notebook README.ipynb   
+  jupyter notebook README.ipynb
 ```
 
-This builds a python package and installs it globally to current environment, so it can be
+This builds a python package and installs it to the current environment, so it can be
 imported in your code.
 
 ## Example use
@@ -27,7 +25,7 @@ imported in your code.
 2. add the following to `test.py`
 
     ```py
-    #!/usr/bin/python
+    #!/usr/bin/env python3
     import ElixirFM as elixir
 
     print("\nlookup (unpretty):")
@@ -35,16 +33,13 @@ imported in your code.
     print(elixir.unpretty(lookup, "lookup"))
     ```
 
-3. `python ./test.py`
+3. `python3 ./test.py`
 
-## Troubleshooting
+## REST API
 
-```txt
-SyntaxError: Non-ASCII character 'XYZ' in file XYZ on line 5, but no encoding declared; see http://python.org/dev/peps/pep-0263/ for details
-```
+[api.py](ElixirFM/api.py) offers the results on the web, see [API.md](../../API.md):
 
-Add the following to the beginning of the code:
-
-```py
-# -*- coding: utf-8 -*-
+```sh
+  pip install '.[api]'
+  uvicorn ElixirFM.api:app          # http://127.0.0.1:8000/api
 ```

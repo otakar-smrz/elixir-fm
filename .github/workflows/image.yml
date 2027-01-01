@@ -18,13 +18,16 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - name: Build (runs the Perl tests and the published examples)
+      - name: Build (runs the Perl tests, the published examples and the tests of the API)
         run: docker build --pull -f deploy/Dockerfile -t ghcr.io/${{ github.repository }}:latest .
       - name: Start it as an administrator would
         run: |
           docker compose -f deploy/compose.yaml up -d --pull never --wait
           curl -fsS --data-urlencode "text=book" -d 'mode=lookup' \
             http://127.0.0.1:8082/cgi-bin/elixir/index.fcgi | grep -q publication
+          for variant in perl python nodejs; do
+            curl -fsS "http://127.0.0.1:8082/elixir/$variant/api/lookup?text=book" | grep -q publication
+          done
       - name: Publish
         if: github.event_name != 'pull_request'
         env:

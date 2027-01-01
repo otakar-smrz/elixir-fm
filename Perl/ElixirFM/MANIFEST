@@ -4,6 +4,7 @@ bin/elixir-compose.pl
 bin/elixir-encode.pl
 bin/elixir-merge.pl
 bin/elixir-resolve.pl
+cgi/elixir/api.fcgi
 cgi/elixir/index.fcgi
 css/elixir.css
 css/elixir.js
@@ -14,6 +15,7 @@ css/listexpander/listexpander.css
 css/listexpander/listexpander.js
 LICENSE
 lib/ElixirFM.pm
+lib/ElixirFM/API.pm
 lib/ElixirFM/CGI.pm
 lib/ElixirFM/CGI/Derive.pm
 lib/ElixirFM/CGI/Inflect.pm

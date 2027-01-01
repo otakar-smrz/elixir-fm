@@ -5,14 +5,14 @@ Haskell/**/build
 
 # Node.js files
 node_modules
-Nodejs/build
-Nodejs/dist
+
 
 # Python build files
 
 Python/**/ElixirFM.egg-info
 Python/**/dist
 Python/**/build
+__pycache__/
 
 **/test-example/*
 # Haskell builds (cabal)
