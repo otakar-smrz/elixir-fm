@@ -49,3 +49,25 @@ download `compose.yaml` again to get them.
 
 Settings go to a file `.env` next to `compose.yaml`: `BIND=127.0.0.1:9000` changes the port, and `VERSION=<tag>` pins
 a release or returns to an earlier one.
+
+## On your own computer
+
+To have the `elixir` executable on the command line, and for the Python and Perl libraries that call it, you need only
+Docker and a [wrapper](deploy/elixir-fm) of a few lines, which you can read before you install it. Nothing is compiled.
+On Linux or macOS:
+
+    curl -fO https://raw.githubusercontent.com/otakar-smrz/elixir-fm/master/deploy/elixir-fm
+    cat elixir-fm
+    sudo install -m 755 elixir-fm /usr/local/bin/elixir-fm
+    sudo ln -s elixir-fm /usr/local/bin/elixir
+
+The libraries and the notebooks use the short name `elixir`. Leave out the last line if you have the programming language
+Elixir. The commands `encode` and `decode` in the notebooks come from
+[Encode Arabic](https://github.com/otakar-smrz/encode-arabic). Then:
+
+    echo "اقرأ الدرس الأول" | elixir-fm resolve
+
+The first run downloads the image, some 150 MB. The program runs without network and without access to your files: it
+only reads the standard input and writes the standard output. `docker pull ghcr.io/otakar-smrz/elixir-fm` updates it, and
+`export ELIXIR_FM_VERSION=v1.3.1` stays with one release. The image is for x86-64, other processors need the emulation
+that comes with Docker Desktop.

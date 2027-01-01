@@ -13,6 +13,8 @@ The web interface and the command-line tools come as one container image, see [I
     docker compose -f deploy/compose.yaml up -d
     echo "اقرأ الدرس الأول" | docker run --rm -i ghcr.io/otakar-smrz/elixir-fm elixir resolve
 
+To have `elixir` as a command on your own computer, install the [wrapper](INSTALL.md#on-your-own-computer) of this image.
+
 The implementation accompanies published work and is kept stable. Ideas for changing it are collected in [IMPROVEMENTS](IMPROVEMENTS.md).
 
 The container also offers a [REST API](API.md), in Perl, Python, and Node.js for comparison:

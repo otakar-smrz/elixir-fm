@@ -1,0 +1,6 @@
+#!/bin/sh
+# Runs ElixirFM from its container image, as if it were installed. See INSTALL.md.
+# The container has no network, no access to your files and no privileges, and is removed after each run.
+exec docker run --rm -i --platform linux/amd64 --network none --read-only \
+    --cap-drop ALL --security-opt no-new-privileges \
+    "ghcr.io/otakar-smrz/elixir-fm:${ELIXIR_FM_VERSION:-latest}" elixir "$@"
